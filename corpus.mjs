@@ -23,6 +23,8 @@ export function parseCSV(text){
 
 const REQUIRED=['entry_id','text','status'];
 const STATUSES=['Raw impression','Finished impression'];
+// Theme labels match the app's own filing style: "Family", "Jesus Christ".
+const title=s=>(s||'').trim().replace(/(^|\s)\S/g,m=>m.toUpperCase());
 const list=s=>(s||'').split(/;\s*/).map(x=>x.trim()).filter(Boolean);
 
 // Returns {notes, skippedBlank, duplicates, errors}. Throws if the header is not the corpus header.
@@ -45,7 +47,7 @@ export function corpusToNotes(text,sync){
       text:r.text,
       mode:r.filed_via==='texted impression'?'Text':'Legacy import',
       status:r.status,
-      themes:[r.theme_primary,r.theme_secondary_1,r.theme_secondary_2].map(x=>(x||'').trim()).filter(Boolean),
+      themes:[...new Set([r.theme_primary,r.theme_secondary_1,r.theme_secondary_2].map(title).filter(Boolean))],
       tags:list(r.theme_tags),
       people:list(r.people),
       context:r.source_type&&r.source_type!=='not recorded'?r.source_type:'',
