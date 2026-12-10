@@ -124,3 +124,20 @@ test.describe('signed in', () => {
     });
   });
 });
+
+test.describe('dark mode', () => {
+  test.use({colorScheme: 'dark', cloud: {
+    [`${NOTES}/a`]: seedNote('a', {text: 'Patience makes room for my children', themes: ['Family'], reflections: ['Later thought']}),
+  }});
+
+  test('Home, Explore and a note pass accessibility checks in dark mode', async ({page}) => {
+    await page.goto('/');
+    await expect(page.locator('#recentList .note-card')).toHaveCount(1);
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe('rgb(246, 243, 235)');
+    await expectNoA11yViolations(page);
+    await page.locator('[data-view=explore]:visible').first().click();
+    await expectNoA11yViolations(page);
+    await page.locator('#searchList .note-card').click();
+    await expectNoA11yViolations(page);
+  });
+});
