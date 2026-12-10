@@ -141,6 +141,8 @@ function view(name) {
   $$('.view').forEach(v => v.classList.toggle('active', v.id === name + 'View'));
   $$('.nav').forEach(n => n.classList.toggle('active', n.dataset.view === name));
   scrollTo(0, 0);
+  // Re-draw on entry so a note finished, reflected on or deleted elsewhere is current here.
+  if (name === 'home') renderRecent();
   if (name === 'explore') { renderChips(); renderSearch(); }
 }
 
