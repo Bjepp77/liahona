@@ -18,7 +18,12 @@ Static front end on GitHub Pages (Bjepp77/liahona). Private per-user storage and
 `npm run serve`, then open http://localhost:4173
 
 ## Test
-`npm test`
+`npm test` runs the unit tests.
+
+`npm run test:rules` checks the Firestore security rules (`firestore.rules`) on the local Firebase emulator, which needs Java 11 or newer. It uses the offline project `demo-liahona` and never touches the live database.
+
+## Security rules
+`firestore.rules` lets only Brandon's verified Google account read or write, and only under `users/{his uid}/impressions`. Everything else is refused. The rules are not deployed automatically; deploy them with `npx firebase deploy --only firestore:rules --project liahona-27801` after review.
 
 ## Still pending (separate decisions)
 - Real Drive mirror of the corpus (Apps Script against a copied test document first)
