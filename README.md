@@ -11,6 +11,13 @@ Private PWA for the approved Spiritual Impressions PRD v3 (Liahona).
 - Installable shell, offline caching, iPhone home-screen support (apple-touch-icon + web app meta)
 - Synthetic sample entries stay local-only and are never written to Firestore
 
+## Code map
+- `app.js` - the screens: capture, explore, note detail, import, sign-in.
+- `firebase.js` - the only file that loads Firebase; holds the public web config.
+- `classify.mjs` - automatic filing (themes, people, reference).
+- `corpus.mjs` - corpus CSV import.
+- `service-worker.js` - offline cache.
+
 ## Hosting
 Static front end on GitHub Pages (Bjepp77/liahona). Private per-user storage and Google sign-in via Firebase project liahona-27801 (Spark, $0). The approved user's Gmail address is the only allowed sign-in; Firestore rules are scoped private.
 
@@ -19,6 +26,10 @@ Static front end on GitHub Pages (Bjepp77/liahona). Private per-user storage and
 
 ## Test
 `npm test` runs the unit tests.
+
+`npm run test:e2e` runs the browser and accessibility tests (Playwright + axe, WCAG 2.1 AA) on a desktop and a phone screen. Firebase is replaced by an offline fake (`tests/e2e/fake-firebase.js`), so they never touch the live record. First run: `npx playwright install chromium`.
+
+A GitHub Actions workflow that runs all three test sets on every pull request comes in a separate change.
 
 `npm run test:rules` checks the Firestore security rules (`firestore.rules`) on the local Firebase emulator, which needs Java 11 or newer. It uses the offline project `demo-liahona` and never touches the live database.
 
