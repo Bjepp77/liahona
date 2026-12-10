@@ -1,8 +1,8 @@
 // Offline support: cache the app shell and serve it when the network is down.
 // Network first, so a deploy shows up on the next load. Bump CACHE when the asset list changes.
-const CACHE = 'liahona-shell-v7';
+const CACHE = 'liahona-shell-v8';
 const ASSETS = [
-  './', 'index.html', 'styles.css', 'app.js', 'firebase.js', 'classify.mjs', 'corpus.mjs',
+  './', 'index.html', 'tokens.css', 'styles.css', 'screens.css', 'app.js', 'firebase.js', 'classify.mjs', 'corpus.mjs',
   'manifest.webmanifest', 'icon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png',
 ];
 
