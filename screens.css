@@ -1,0 +1,245 @@
+/* Screen styles: capture, note cards, explore and note detail.
+   Phone first, like styles.css; the min-width query at the bottom is for larger screens. */
+
+/* ---------- Capture ---------- */
+
+.capture-card,
+.search {
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.capture-card {
+  padding: var(--s4);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.capture-card:focus-within,
+.search:focus-within {
+  border-color: var(--focus);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--focus) 40%, transparent),
+    var(--shadow);
+}
+textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: var(--text-xl) / 1.55 var(--serif);
+}
+textarea::placeholder,
+.search input::placeholder {
+  color: var(--muted);
+}
+.capture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+.capture-actions #saveTruth {
+  order: 3;
+  width: 100%;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.capture-actions #saveTruth:empty {
+  display: none;
+}
+
+/* ---------- Notes ---------- */
+
+.note-list {
+  display: grid;
+  gap: var(--s3);
+  padding-bottom: 120px; /* room above the phone tab bar */
+}
+.note-card {
+  width: 100%;
+  padding: var(--s4) var(--s4) var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.note-card:hover,
+.note-card:focus-visible {
+  border-color: var(--line-strong);
+}
+.note-card:hover {
+  transform: translateY(-1px);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.note-text {
+  margin: 0;
+  font: var(--text-lg) / 1.55 var(--serif);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--s3);
+}
+.tag,
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--text-xs);
+}
+.tag {
+  padding: var(--s1) 10px;
+}
+.empty {
+  padding: var(--s6) var(--s4);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Explore ---------- */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--s3) var(--s4);
+  border-radius: 14px;
+}
+.search input {
+  width: 100%;
+  min-height: 28px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.filters {
+  display: flex;
+  gap: var(--s2);
+  overflow-x: auto;
+  margin: 0 calc(-1 * var(--s4));
+  padding: var(--s4);
+  scrollbar-width: none;
+}
+.chip {
+  flex: none;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+.chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+/* ---------- Note detail ---------- */
+
+.back {
+  margin: var(--s5) 0 var(--s4);
+}
+.detail-card {
+  margin-bottom: 120px;
+  padding: var(--s5) var(--s4);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.detail-card blockquote {
+  margin: var(--s4) 0 var(--s6);
+  padding-left: var(--s4);
+  border-left: 3px solid var(--gold);
+  font: var(--text-xl) / 1.55 var(--serif);
+}
+.detail-card h3 {
+  margin: var(--s6) 0 var(--s3);
+  font: 500 var(--text-xl) var(--serif);
+}
+.detail-grid {
+  display: grid;
+  gap: 0 var(--s5);
+  margin: var(--s5) 0 0;
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+.detail-grid dt {
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.detail-grid dd {
+  margin: var(--s1) 0 var(--s4);
+}
+.reflection {
+  margin: 0 0 var(--s2);
+  padding: var(--s4);
+  border-radius: 12px;
+  background: var(--soft);
+  font: var(--text-md) / 1.6 var(--serif);
+}
+
+@media (min-width: 651px) {
+  .capture-card {
+    padding: var(--s5);
+  }
+  .capture-actions {
+    flex-wrap: nowrap;
+  }
+  .capture-actions #saveTruth {
+    order: 0;
+    width: auto;
+    margin-left: auto;
+  }
+  .note-card {
+    padding: 20px 22px 22px;
+  }
+  .note-list {
+    padding-bottom: 80px;
+  }
+  .filters {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin: 0;
+    padding: var(--s4) 0 var(--s5);
+  }
+  .back {
+    margin: var(--s6) 0;
+  }
+  .detail-card {
+    margin-bottom: 80px;
+    padding: clamp(28px, 5vw, 50px);
+  }
+  .detail-card blockquote {
+    font-size: 1.5rem;
+    padding-left: 20px;
+  }
+  .detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

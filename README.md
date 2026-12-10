@@ -16,6 +16,9 @@ Private PWA for the approved Spiritual Impressions PRD v3 (Liahona).
 - `firebase.js` - the only file that loads Firebase; holds the public web config.
 - `classify.mjs` - automatic filing (themes, people, reference).
 - `corpus.mjs` - corpus CSV import.
+- `tokens.css` - colours, type sizes and spacing, including dark mode.
+- `styles.css` - page frame, buttons, dialogs, phone tab bar, sign-in screen.
+- `screens.css` - capture, note cards, explore and note detail.
 - `service-worker.js` - offline cache.
 
 ## Hosting
